@@ -1,1 +1,1 @@
-C:\Users\user\OneDrive\Studium\Bachelorarbeit\dataset\test.tar
+../../../dataset/test.tar
