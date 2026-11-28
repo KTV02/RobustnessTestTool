@@ -53,4 +53,4 @@ The project is meant as a foundation that others can extend, for example with fu
 
 ## License
 
-No license has been chosen yet.
+The source code is released under the [MIT License](LICENSE). The thesis PDF and the sample images in `webapp/backend/demo/` and `webapp/backend/storage/Assets/` are not covered by it.
