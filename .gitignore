@@ -9,3 +9,8 @@ webapp/backend/.idea/backend.iml
 webapp/backend/.idea/misc.xml
 *.png
 *.tar
+
+# Build and runtime leftovers
+__pycache__/
+*.py[cod]
+*.msi
