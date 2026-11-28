@@ -1,39 +1,56 @@
 # RobustnessTestTool
 
+A web tool that tests how robust medical image segmentation models are against image disturbances. It applies controlled disturbances such as noise, smoke, glare, lens flare, motion blur and changes in brightness, contrast or sharpness to test images, runs the model under test in a Docker container and compares its predictions with the ground truth using the Dice score.
 
-This project is open-source and lays the foundation for a comprehensive application designed to test the robustness of image segmentation algorithms. It is a unique framework allowing testing for any model, given that the model fulfills specific requirements which can be found here: https://www.synapse.org/Portal/filehandle?ownerId=syn18779624&ownerType=ENTITY&fileName=SubmissionInstructions.pdf&preview=false&wikiId=592666. The main objective is to assess the robustness against various interference effects accurately. For detailed insights and extensive information on the methodology and principles underlying this project, please refer to my Bachelor Thesis available here: https://github.com/KTV02/RobustnessTestTool/blob/main/Bachelorarbeit.pdf
+The tool was developed as part of my Bachelor's thesis in Medical Informatics. The thesis describes the methodology in detail: [Bachelorarbeit.pdf](Bachelorarbeit.pdf).
 
-Requirements & Compatibility
+## How it works
 
-    The Python interpreter used for the backend must be operative on a Linux system.
-    If utilizing a Windows system, ensure the Python path is directed to a Windows Subsystem for Linux 2 (WSL2), for instance, the Ubuntu subsystem on Windows.
+1. A segmentation model is provided as a Docker image that follows the [submission instructions of the ROBUST-MIS challenge](https://www.synapse.org/Portal/filehandle?ownerId=syn18779624&ownerType=ENTITY&fileName=SubmissionInstructions.pdf&preview=false&wikiId=592666).
+2. Test images and the matching ground-truth masks are uploaded through the web interface.
+3. The user selects the disturbances to apply.
+4. The backend creates the disturbed images, runs the model container on them and evaluates the predictions against the ground truth (Dice similarity coefficient).
+5. The web interface shows the results.
 
-Purpose & Contribution
+## Architecture
 
-The aspiration of this project is not only to serve as a foundational base but to act as a springboard for other developers. By leveraging this codebase, developers can extend the application into a fully-fledged testing utility capable of quantifying the robustness of image segmentation algorithms against a spectrum of interference effects accurately.
+| Part | Technology | Location |
+|---|---|---|
+| Web interface | Vue 3, Vite, Chart.js, axios | `webapp/frontend/` |
+| Backend | Python, Flask REST API, OpenCV, scikit-image, NumPy | `webapp/backend/` |
+| Models under test | Docker containers, managed through the Docker Engine API | built from the submitted images |
 
-Contributors are encouraged to expand upon the functionalities, refine the existing features, and potentially uncover novel avenues to assess algorithm robustness, enhancing the overall utility and effectiveness of the application in real-world scenarios.
-Getting Started
+## Requirements
 
-To begin with, make sure to fulfill the above-mentioned system requirements and review the model requirements specified in the Submission Instructions of the ROBUST-MIS Challenge linked above. 
-Contributing
+- Linux for the backend. On Windows, run the backend in WSL2 (for example the Ubuntu subsystem).
+- Docker Engine
+- Python 3
+- Node.js and npm for the web interface
 
-Contributions are what make the open-source community such an incredible place to learn, inspire, and create. Any contributions you make are greatly appreciated.
+## Running it locally
 
-    Fork the Project
-    Create your Feature Branch (git checkout -b feature/AmazingFeature)
-    Commit your Changes (git commit -m 'Add some AmazingFeature')
-    Push to the Branch (git push origin feature/AmazingFeature)
-    Open a Pull Request
+Backend (listens on `http://localhost:5000`):
 
-License
+```bash
+cd webapp/backend
+pip install flask flask-cors numpy opencv-python scikit-image scipy pillow h5py docker requests
+python app.py
+```
 
-This project is open-source and can be used by anyone!
+Web interface (Vite development server):
 
+```bash
+cd webapp/frontend
+npm install
+npm run dev
+```
 
-Acknowledgments & Credits
+The backend needs access to a Docker daemon. `webapp/backend/docker_helper.py` contains the Docker Engine API address that was used during development, so adjust it to your setup.
 
-This project was developed as part of my Bachelor's thesis. The document is linked above.
-Contact & Support
+## Contributing
 
-For any queries, suggestions, or discussions, please feel free to contact KTV02 at [github.com/KTV02]
+The project is meant as a foundation that others can extend, for example with further disturbances, metrics or model formats. Issues and pull requests are welcome.
+
+## License
+
+No license has been chosen yet.
